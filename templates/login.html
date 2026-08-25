@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-panel">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Log in to <span class="txt-orange">SkillForge</span></h1>
+    <p class="muted">Your XP, streaks, and roadmap are waiting.</p>
+    <form method="POST" class="auth-form">
+      <label>Username or Email
+        <input type="text" name="identity" required placeholder="anushka or you@email.com" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required placeholder="••••••••" />
+      </label>
+      <button class="btn btn-orange btn-block" type="submit">Enter the Forge</button>
+    </form>
+    <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

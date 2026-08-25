@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Career Discovery{% endblock %}
+{% block content %}
+<section class="quiz-shell">
+  <div class="quiz-intro" id="quizIntro">
+    <p class="eyebrow">Scenario Lab</p>
+    <h1>Discover your <span class="txt-purple">ideal tech career</span></h1>
+    <p class="muted">{{ questions|length }} scenario questions. No right answers — only signals about how you build.</p>
+    <button class="btn btn-primary" id="startQuiz">Begin Discovery</button>
+  </div>
+
+  <div class="quiz-board hidden" id="quizBoard">
+    <div class="quiz-progress">
+      <div class="quiz-progress-bar" id="quizBar"></div>
+    </div>
+    <p class="quiz-count" id="quizCount">1 / {{ questions|length }}</p>
+    <h2 id="quizScenario"></h2>
+    <div class="quiz-options" id="quizOptions"></div>
+  </div>
+
+  <div class="quiz-result hidden" id="quizResult">
+    <p class="eyebrow">Your match</p>
+    <div class="result-hero">
+      <span class="result-icon" id="resultIcon"></span>
+      <h1 id="resultName"></h1>
+      <p id="resultDesc" class="muted"></p>
+    </div>
+    <div class="result-skills" id="resultSkills"></div>
+    <h3>Fit scores</h3>
+    <ul class="score-list" id="scoreList"></ul>
+    <div class="hero-cta">
+      <a class="btn btn-primary" id="resultRoadmap" href="{{ url_for('roadmap') }}">View Roadmap</a>
+      <a class="btn btn-ghost" href="{{ url_for('challenges') }}">Start Challenges</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.QUIZ_QUESTIONS = {{ questions | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

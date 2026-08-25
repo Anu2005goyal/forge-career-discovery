@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ challenge.title }}{% endblock %}
+{% block content %}
+<section class="play-shell">
+  <div class="play-meta">
+    <a class="back-link" href="{{ url_for('challenges') }}">← Challenges</a>
+    <div class="cc-top">
+      <span class="tag">{{ challenge.skill }}</span>
+      <span class="diff diff-{{ challenge.difficulty|lower }}">{{ challenge.difficulty }}</span>
+      <span class="xp-badge">+{{ challenge.xp_reward }} XP</span>
+    </div>
+    <h1>{{ challenge.title }}</h1>
+    <p class="muted">{{ challenge.description }}</p>
+  </div>
+
+  <div class="play-arena">
+    {% if challenge.challenge_type == 'code' %}
+      <label class="code-label">Your Python solution</label>
+      <textarea id="codeEditor" spellcheck="false">{{ challenge.starter_code }}</textarea>
+      <button class="btn btn-primary" id="submitCode">Run Tests & Submit</button>
+    {% else %}
+      <div class="mcq-options" id="mcqOptions">
+        {% for opt in options %}
+        <button class="mcq-btn" data-answer="{{ opt }}">{{ opt }}</button>
+        {% endfor %}
+      </div>
+      <button class="btn btn-orange" id="submitMcq" disabled>Submit Answer</button>
+    {% endif %}
+
+    <div class="result-box hidden" id="resultBox"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.CHALLENGE_ID = {{ challenge.id }};
+  window.CHALLENGE_TYPE = {{ challenge.challenge_type | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/challenge.js') }}"></script>
+{% endblock %}

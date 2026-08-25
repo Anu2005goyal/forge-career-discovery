@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+skillforge.db
+.env
+*.db-journal

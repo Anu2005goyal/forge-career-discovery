@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Identity</p>
+    <h1><span class="txt-pink">{{ current_user.username }}</span></h1>
+    <p class="muted">{{ current_user.email }} · Joined {{ current_user.created_at }}</p>
+  </div>
+  <div class="profile-stats">
+    <div><strong>Lv {{ current_user.level }}</strong><span>Level</span></div>
+    <div><strong>{{ current_user.xp }}</strong><span>XP</span></div>
+    <div><strong>{{ current_user.streak }}</strong><span>Streak</span></div>
+    <div><strong>{{ attempts.won or 0 }}/{{ attempts.total or 0 }}</strong><span>Clears</span></div>
+  </div>
+</section>
+
+<div class="xp-track big">
+  <div class="xp-fill" style="width: {{ xp_pct }}%"></div>
+</div>
+<p class="muted center">{{ xp_into }} / {{ xp_total }} XP to next level</p>
+
+<div class="dash-grid">
+  <section class="panel">
+    <header class="panel-head"><h2>Skills</h2></header>
+    {% for s in skills %}
+    <div class="skill-bar">
+      <div class="skill-meta">
+        <span>{{ s.skill_name }}</span>
+        <span>{{ s.score }}/100 · {{ s.challenges_completed }} clears</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill skill-{{ loop.index }}" style="width: {{ s.score }}%"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="panel">
+    <header class="panel-head"><h2>Career Signal</h2></header>
+    {% if current_user.career_path %}
+      <div class="career-card" style="--accent: #a855f7">
+        <div>
+          <h3>{{ current_user.career_path }}</h3>
+          {% if quiz %}
+          <p class="muted">Last discovery: {{ quiz.completed_at }}</p>
+          {% endif %}
+          <a class="btn btn-sm btn-primary" href="{{ url_for('roadmap') }}">Open Roadmap</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>Take the discovery quiz to lock in a path.</p>
+        <a class="btn btn-pink" href="{{ url_for('quiz') }}">Discover</a>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel panel-wide">
+    <header class="panel-head"><h2>Badge Collection</h2></header>
+    <div class="badge-grid">
+      {% for b in all_badges %}
+      <div class="badge-card {% if b.id in earned_ids %}earned{% else %}locked{% endif %}">
+        <span class="badge-ico">{{ b.icon }}</span>
+        <strong>{{ b.name }}</strong>
+        <p>{{ b.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Roadmap{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Your path</p>
+    <h1>Career <span class="txt-red">Roadmap</span></h1>
+    <p class="muted">Milestones tuned to how you build. Check them off. Gain XP.</p>
+  </div>
+</section>
+
+<div class="career-switch">
+  {% for c in careers %}
+  <a class="career-pill {% if career and c.slug == career.slug %}active{% endif %}"
+     style="--accent: {{ c.color }}"
+     href="{{ url_for('roadmap', career=c.slug) }}">
+    {{ c.icon }} {{ c.name }}
+  </a>
+  {% endfor %}
+</div>
+
+{% if career %}
+<section class="roadmap-hero" style="--accent: {{ career.color }}">
+  <span class="career-icon lg">{{ career.icon }}</span>
+  <div>
+    <h2>{{ career.name }}</h2>
+    <p>{{ career.description }}</p>
+    <div class="chip-row">
+      {% for s in career_skills %}
+      <span class="chip chip-purple">{{ s }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<ol class="roadmap-steps" id="roadmapSteps" data-slug="{{ career.slug }}">
+  {% for step in steps %}
+  {% set done = progress_map.get(loop.index0, 0) %}
+  {% set skill_score = skills.get(step.skill, 0) %}
+  <li class="road-step {% if done %}done{% endif %}" data-step="{{ loop.index0 }}">
+    <button class="step-check" type="button" aria-label="Toggle step">{{ '✓' if done else loop.index }}</button>
+    <div class="step-body">
+      <h3>{{ step.title }}</h3>
+      <p>
+        Focus: <span class="tag">{{ step.skill }}</span>
+        · Your score: {{ skill_score }}/100
+        · Milestone XP: +{{ step.xp }}
+      </p>
+      <a class="link-accent" href="{{ url_for('challenges', skill=step.skill) }}">Practice {{ step.skill }} →</a>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/roadmap.js') }}"></script>
+{% endblock %}

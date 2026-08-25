@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Hall of forge</p>
+    <h1>XP <span class="txt-purple">Leaders</span></h1>
+    <p class="muted">Top forgers ranked by experience points.</p>
+  </div>
+</section>
+
+<div class="leader-table panel">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Forgemaster</th>
+        <th>Career</th>
+        <th>Level</th>
+        <th>XP</th>
+        <th>Streak</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in leaders %}
+      <tr class="{% if current_user and u.username == current_user.username %}me{% endif %}">
+        <td class="rank">
+          {% if loop.index == 1 %}🥇
+          {% elif loop.index == 2 %}🥈
+          {% elif loop.index == 3 %}🥉
+          {% else %}{{ loop.index }}{% endif %}
+        </td>
+        <td><strong>{{ u.username }}</strong></td>
+        <td class="muted">{{ u.career_path or '—' }}</td>
+        <td>Lv {{ u.level }}</td>
+        <td class="txt-orange">{{ u.xp }}</td>
+        <td>{{ u.streak }}🔥</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

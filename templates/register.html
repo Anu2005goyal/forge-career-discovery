@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-panel">
+    <p class="eyebrow">Join the forge</p>
+    <h1>Create your <span class="txt-pink">SkillForge</span> account</h1>
+    <p class="muted">Save progress, earn badges, and unlock your career roadmap.</p>
+    <form method="POST" class="auth-form">
+      <label>Username
+        <input type="text" name="username" required maxlength="40" placeholder="anushka" />
+      </label>
+      <label>Email
+        <input type="email" name="email" required placeholder="you@email.com" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required minlength="6" placeholder="••••••••" />
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Forge Account</button>
+    </form>
+    <p class="auth-switch">Already forging? <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+</section>
+{% endblock %}

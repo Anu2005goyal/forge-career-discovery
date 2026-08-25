@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="dash-hero">
+  <div>
+    <p class="eyebrow">Command center</p>
+    <h1>Hey <span class="txt-pink">{{ current_user.username }}</span> — keep forging.</h1>
+    <p class="muted">
+      Level {{ current_user.level }} · {{ current_user.xp }} XP ·
+      <span class="txt-orange">{{ current_user.streak }} day streak</span>
+    </p>
+  </div>
+  <div class="xp-ring-wrap">
+    <div class="xp-ring" style="--pct: {{ xp_pct }}">
+      <div class="xp-ring-inner">
+        <strong>{{ xp_into }}</strong>
+        <small>/ {{ xp_total }} XP</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dash-grid">
+  <section class="panel">
+    <header class="panel-head">
+      <h2>Skill Profile</h2>
+      <a href="{{ url_for('challenges') }}" class="link-accent">Train →</a>
+    </header>
+    <canvas id="skillChart" height="220"></canvas>
+    <div class="skill-bars">
+      {% for s in skills %}
+      <div class="skill-bar">
+        <div class="skill-meta">
+          <span>{{ s.skill_name }}</span>
+          <span>{{ s.score }}/100</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill skill-{{ loop.index }}" style="width: {{ s.score }}%"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <header class="panel-head">
+      <h2>Smart Recommendations</h2>
+    </header>
+    <ul class="rec-list">
+      {% for r in recommendations %}
+      <li>
+        <span class="rec-skill">{{ r.skill }}</span>
+        <p>{{ r.message }}</p>
+        <a class="btn btn-sm btn-ghost" href="{{ url_for('challenges', skill=r.skill) }}">Practice</a>
+      </li>
+      {% else %}
+      <li><p>Complete a challenge to unlock recommendations.</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <header class="panel-head">
+      <h2>Career Path</h2>
+      <a href="{{ url_for('quiz') }}" class="link-accent">Retake quiz →</a>
+    </header>
+    {% if career %}
+      <div class="career-card" style="--accent: {{ career.color }}">
+        <span class="career-icon">{{ career.icon }}</span>
+        <div>
+          <h3>{{ career.name }}</h3>
+          <p>{{ career.description }}</p>
+          <a class="btn btn-sm btn-primary" href="{{ url_for('roadmap', career=career.slug) }}">Open Roadmap</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No path yet. Play the discovery quiz to unlock yours.</p>
+        <a class="btn btn-pink" href="{{ url_for('quiz') }}">Discover Career</a>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <header class="panel-head">
+      <h2>Badges</h2>
+      <a href="{{ url_for('profile') }}" class="link-accent">All →</a>
+    </header>
+    <div class="badge-row">
+      {% for b in badges %}
+        <div class="badge-pill" title="{{ b.description }}">
+          <span>{{ b.icon }}</span> {{ b.name }}
+        </div>
+      {% else %}
+        <p class="muted">No badges yet — clear your first challenge.</p>
+      {% endfor %}
+    </div>
+    <div class="stat-strip">
+      <div><strong>{{ completed_count }}</strong><span>Cleared</span></div>
+      <div><strong>{{ current_user.streak }}</strong><span>Streak</span></div>
+      <div><strong>{{ badges|length }}</strong><span>Badges</span></div>
+    </div>
+  </section>
+
+  <section class="panel panel-wide">
+    <header class="panel-head">
+      <h2>Recent Attempts</h2>
+      <a href="{{ url_for('challenges') }}" class="btn btn-sm btn-orange">New Challenge</a>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Challenge</th><th>Skill</th><th>Difficulty</th><th>Result</th><th>When</th></tr>
+        </thead>
+        <tbody>
+          {% for a in recent %}
+          <tr>
+            <td>{{ a.title }}</td>
+            <td><span class="tag">{{ a.skill }}</span></td>
+            <td>{{ a.difficulty }}</td>
+            <td>{% if a.completed %}<span class="ok">Passed</span>{% else %}<span class="fail">Failed</span>{% endif %}</td>
+            <td class="muted">{{ a.attempted_at }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="muted">No attempts yet. Jump into a challenge!</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel panel-wide">
+    <header class="panel-head">
+      <h2>Progress Chart</h2>
+    </header>
+    <canvas id="progressChart" height="100"></canvas>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.SKILL_CHART = {{ skill_chart | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

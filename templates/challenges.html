@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Challenges{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Training ground</p>
+    <h1>Skill <span class="txt-orange">Challenges</span></h1>
+    <p class="muted">Python runners + SQL / JS / HTML battle quizzes. Clear them. Stack XP.</p>
+  </div>
+</section>
+
+<form class="filters" method="GET">
+  <label>Skill
+    <select name="skill" onchange="this.form.submit()">
+      <option value="all" {% if filter_skill == 'all' %}selected{% endif %}>All</option>
+      {% for s in SKILLS %}
+      <option value="{{ s }}" {% if filter_skill == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Difficulty
+    <select name="difficulty" onchange="this.form.submit()">
+      <option value="all" {% if filter_difficulty == 'all' %}selected{% endif %}>All</option>
+      {% for d in ['Easy', 'Medium', 'Hard'] %}
+      <option value="{{ d }}" {% if filter_difficulty == d %}selected{% endif %}>{{ d }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</form>
+
+<div class="challenge-grid">
+  {% for c in challenges %}
+  <a class="challenge-card {% if c.id in completed_ids %}done{% endif %}" href="{{ url_for('challenge_play', challenge_id=c.id) }}">
+    <div class="cc-top">
+      <span class="tag tag-{{ c.skill.replace('/', '').replace(' ', '') }}">{{ c.skill }}</span>
+      <span class="diff diff-{{ c.difficulty|lower }}">{{ c.difficulty }}</span>
+    </div>
+    <h3>{{ c.title }}</h3>
+    <p>{{ c.description[:110] }}{% if c.description|length > 110 %}…{% endif %}</p>
+    <div class="cc-foot">
+      <span class="xp-badge">+{{ c.xp_reward }} XP</span>
+      {% if c.id in completed_ids %}<span class="cleared">Cleared ✓</span>{% endif %}
+    </div>
+  </a>
+  {% else %}
+  <p class="muted">No challenges match those filters.</p>
+  {% endfor %}
+</div>
+{% endblock %}

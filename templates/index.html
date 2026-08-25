@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block main_class %}page page-home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Interactive Career Discovery</p>
+    <h1 class="brand-hero">Skill<span>Forge</span></h1>
+    <p class="hero-lead">
+      Don't fill forms — play scenarios, crush coding challenges, earn XP,
+      and unlock a career path built for how you think.
+    </p>
+    <div class="hero-cta">
+      {% if current_user %}
+        <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Open Dashboard</a>
+        <a class="btn btn-orange" href="{{ url_for('challenges') }}">Train Skills</a>
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Start Forging</a>
+        <a class="btn btn-ghost" href="{{ url_for('login') }}">I have an account</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="orbit">
+      <span class="chip chip-pink">Python</span>
+      <span class="chip chip-orange">SQL</span>
+      <span class="chip chip-red">JavaScript</span>
+      <span class="chip chip-purple">HTML/CSS</span>
+      <div class="core">
+        <strong>+XP</strong>
+        <small>level up</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>One platform. Real momentum.</h2>
+  <p class="section-lead">Scenario quizzes, live challenges, and a roadmap that reacts to your weaknesses.</p>
+  <div class="feature-grid">
+    <article class="feature">
+      <span class="f-icon pink">🎯</span>
+      <h3>Career Discovery Quiz</h3>
+      <p>Scenario-based choices map you to Frontend, Backend, Full-Stack, Data, DevOps, or ML.</p>
+    </article>
+    <article class="feature">
+      <span class="f-icon orange">🧠</span>
+      <h3>Skill Challenges</h3>
+      <p>Python runners plus SQL, JS & HTML/CSS battle quizzes — earn XP on every clear.</p>
+    </article>
+    <article class="feature">
+      <span class="f-icon red">📊</span>
+      <h3>Live Skill Profile</h3>
+      <p>Watch your radar grow across four core skills with interactive charts.</p>
+    </article>
+    <article class="feature">
+      <span class="f-icon purple">🗺️</span>
+      <h3>Personal Roadmap</h3>
+      <p>Unlock step-by-step milestones tuned to your recommended career path.</p>
+    </article>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>Ready to forge your future?</h2>
+    <p>Create an account, take the discovery quiz, and start stacking XP tonight.</p>
+  </div>
+  <a class="btn btn-pink" href="{{ url_for('register') if not current_user else url_for('quiz') }}">
+    {{ "Begin Discovery" if current_user else "Create Account" }}
+  </a>
+</section>
+{% endblock %}
