@@ -10,8 +10,11 @@
 </section>
 
 <form class="filters" method="GET">
+  <label>Search
+    <input type="search" name="q" value="{{ search_q }}" placeholder="title or keyword" />
+  </label>
   <label>Skill
-    <select name="skill" onchange="this.form.submit()">
+    <select name="skill">
       <option value="all" {% if filter_skill == 'all' %}selected{% endif %}>All</option>
       {% for s in SKILLS %}
       <option value="{{ s }}" {% if filter_skill == s %}selected{% endif %}>{{ s }}</option>
@@ -19,14 +22,16 @@
     </select>
   </label>
   <label>Difficulty
-    <select name="difficulty" onchange="this.form.submit()">
+    <select name="difficulty">
       <option value="all" {% if filter_difficulty == 'all' %}selected{% endif %}>All</option>
       {% for d in ['Easy', 'Medium', 'Hard'] %}
       <option value="{{ d }}" {% if filter_difficulty == d %}selected{% endif %}>{{ d }}</option>
       {% endfor %}
     </select>
   </label>
+  <button class="btn btn-sm btn-orange" type="submit">Filter</button>
 </form>
+<p class="muted">Showing page {{ page }} of {{ total_pages }} · {{ total }} challenges</p>
 
 <div class="challenge-grid">
   {% for c in challenges %}
@@ -46,4 +51,16 @@
   <p class="muted">No challenges match those filters.</p>
   {% endfor %}
 </div>
+
+{% if total_pages > 1 %}
+<nav class="pager">
+  {% if page > 1 %}
+  <a class="btn btn-sm btn-ghost" href="{{ url_for('challenges', skill=filter_skill, difficulty=filter_difficulty, q=search_q, page=page-1) }}">← Prev</a>
+  {% endif %}
+  <span class="muted">Page {{ page }} / {{ total_pages }}</span>
+  {% if page < total_pages %}
+  <a class="btn btn-sm btn-ghost" href="{{ url_for('challenges', skill=filter_skill, difficulty=filter_difficulty, q=search_q, page=page+1) }}">Next →</a>
+  {% endif %}
+</nav>
+{% endif %}
 {% endblock %}

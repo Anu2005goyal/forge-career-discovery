@@ -550,17 +550,38 @@ def quiz_submit():
 def challenges():
     skill = request.args.get("skill", "all")
     difficulty = request.args.get("difficulty", "all")
+    q = request.args.get("q", "").strip()
+    page = max(1, int(request.args.get("page", 1) or 1))
+    per_page = 24
+
     conn = get_db()
     query = "SELECT * FROM challenges WHERE 1=1"
+    count_query = "SELECT COUNT(*) AS c FROM challenges WHERE 1=1"
     params = []
     if skill != "all":
         query += " AND skill = ?"
+        count_query += " AND skill = ?"
         params.append(skill)
     if difficulty != "all":
         query += " AND difficulty = ?"
+        count_query += " AND difficulty = ?"
         params.append(difficulty)
-    query += " ORDER BY CASE difficulty WHEN 'Easy' THEN 1 WHEN 'Medium' THEN 2 ELSE 3 END, id"
-    rows = conn.execute(query, params).fetchall()
+    if q:
+        query += " AND (title LIKE ? OR description LIKE ?)"
+        count_query += " AND (title LIKE ? OR description LIKE ?)"
+        like = f"%{q}%"
+        params.extend([like, like])
+
+    total = conn.execute(count_query, params).fetchone()["c"]
+    total_pages = max(1, (total + per_page - 1) // per_page)
+    page = min(page, total_pages)
+    offset = (page - 1) * per_page
+
+    query += (
+        " ORDER BY CASE difficulty WHEN 'Easy' THEN 1 WHEN 'Medium' THEN 2 ELSE 3 END, id"
+        " LIMIT ? OFFSET ?"
+    )
+    rows = conn.execute(query, params + [per_page, offset]).fetchall()
 
     completed_ids = {
         r["challenge_id"]
@@ -576,6 +597,10 @@ def challenges():
         completed_ids=completed_ids,
         filter_skill=skill,
         filter_difficulty=difficulty,
+        search_q=q,
+        page=page,
+        total_pages=total_pages,
+        total=total,
     )
 
 

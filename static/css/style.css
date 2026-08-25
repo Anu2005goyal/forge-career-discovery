@@ -760,8 +760,28 @@ th { color: var(--muted); font-weight: 500; }
 
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+  align-items: end;
   margin-bottom: 1.25rem;
+}
+
+.filters input[type="search"] {
+  min-width: 200px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  background: rgba(6, 11, 24, 0.7);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .filters label {
